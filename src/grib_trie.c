@@ -482,9 +482,11 @@ void* grib_trie_get(grib_trie* t, const char* key)
         t = t->next[mapping[(int)*k++]];
     }
 
-    if (*k == 0 && t != NULL && t->data != NULL) {
+    if( t ) {
+        /* t != NULL implies *k==0 */
+        void * p = t->data;
         GRIB_MUTEX_UNLOCK(&mutex);
-        return t->data;
+        return p;
     }
     GRIB_MUTEX_UNLOCK(&mutex);
     return NULL;
